@@ -1,0 +1,110 @@
+{
+ "launcher": {
+  "version": "2.0.0",
+  "page": "https://github.com/thejomester31/titan-launcher/releases/latest"
+ },
+ "games": [
+  {
+   "id": "gtb",
+   "name": "Green Titan Battlegrounds",
+   "short": "Battlegrounds",
+   "cover": "cover_gtb.jpg",
+   "version": "1.6.0",
+   "date": "Dec 16, 2026",
+   "release": "January 1, 2027",
+   "tags": [
+    "3D Fighting",
+    "1-2 Players",
+    "Story Mode",
+    "Arcade"
+   ],
+   "desc": "The Titans collide! A 3D fighting game with 12 fighters, cinematic supers, Titan Finishers, a full Story Mode with Good, Neutral and Bad sides, a costume shop and secret characters to unlock. Plays offline.",
+   "downloads": {
+    "windows": {
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.0/Green-Titan-Battlegrounds-Windows.zip",
+     "run": "Green Titan Battlegrounds/Green Titan Battlegrounds.exe"
+    },
+    "mac-arm64": {
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.0/Green-Titan-Battlegrounds-Mac-AppleSilicon.zip",
+     "run": "Green Titan Battlegrounds.app"
+    },
+    "mac-x64": {
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.0/Green-Titan-Battlegrounds-Mac-Intel.zip",
+     "run": "Green Titan Battlegrounds.app"
+    }
+   },
+   "notes": [
+    {
+     "v": "1.6.0",
+     "d": "Dec 16, 2026",
+     "items": [
+      "New Extras tab: DLC Store",
+      "New secret fighter: Rejected Titan",
+      "Rejected Titan finisher: Number One Fan",
+      "Announcer now calls out Rejected Titan"
+     ]
+    },
+    {
+     "v": "1.5.0",
+     "d": "Dec 15, 2026",
+     "items": [
+      "Final story dialogue with voiced characters",
+      "Cutscene animations and travel scenes",
+      "Extras: Cutscene Theater and Model Viewer",
+      "Blue Titan now unlocks by beating all 3 story sides"
+     ]
+    },
+    {
+     "v": "1.4.0",
+     "d": "Dec 14, 2026",
+     "items": [
+      "Story Mode: Good, Neutral and Bad sides",
+      "New menus for Story, Versus and Practice",
+      "Cooler pause menu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gt1",
+   "name": "The Green Titan",
+   "short": "The Green Titan",
+   "cover": "cover_gt1.jpg",
+   "version": "1.0.0",
+   "date": "Dec 10, 2026",
+   "release": "Out now",
+   "tags": [
+    "3D Action",
+    "Adventure",
+    "Open World",
+    "6 Missions"
+   ],
+   "desc": "The original adventure. Play as Green Titan in six missions told through cutscenes, then explore a free-play open world, fly to the city and into space, and hunt for glowing shards. Needs an internet connection.",
+   "downloads": {
+    "windows": {
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.0/The-Green-Titan-Windows.zip",
+     "run": "The Green Titan/The Green Titan.exe"
+    },
+    "mac-arm64": {
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.0/The-Green-Titan-Mac-AppleSilicon.zip",
+     "run": "The Green Titan.app"
+    },
+    "mac-x64": {
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.0/The-Green-Titan-Mac-Intel.zip",
+     "run": "The Green Titan.app"
+    }
+   },
+   "notes": [
+    {
+     "v": "1.0.0",
+     "d": "Dec 10, 2026",
+     "items": [
+      "The original Green Titan game",
+      "6 story missions with cutscenes",
+      "Free-play open world with 4 heroes"
+     ]
+    }
+   ]
+  }
+ ]
+}
