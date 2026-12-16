@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titan Launcher</title>
+<style>
+:root{--g:#3ee05a;--g2:#7dff3a;--bg:#06090b;--pan:#0d1317;--line:#1c262c;--ink:#eef5f0;--dim:#8b989f;--gold:#ffcc33}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr;grid-template-rows:56px 1fr;height:100vh}
+header{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:0 18px;background:linear-gradient(90deg,#0a1a10,#06090b 60%);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:900 20px/1 "Arial Black",Impact,sans-serif;letter-spacing:.06em}
+.logo .mk{width:32px;height:32px;border-radius:9px;background:conic-gradient(from 200deg,var(--g2),#16a34a,var(--g2));display:grid;place-items:center;color:#062010;font-size:15px;box-shadow:0 0 18px rgba(62,224,90,.5)}
+.logo span{color:var(--g2)}
+header nav{display:flex;gap:4px;margin-left:24px}
+header nav button{background:none;border:0;padding:8px 14px;border-radius:8px;color:var(--dim);font-weight:700;letter-spacing:.08em;font-size:13px}
+header nav button.on,header nav button:hover{color:var(--ink);background:#122019}
+.sp{flex:1}
+.ver{font-size:12px;color:var(--dim)}
+aside{border-right:1px solid var(--line);background:var(--pan);padding:14px 10px;overflow:auto}
+aside h4{margin:4px 8px 10px;font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.gi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:7px;margin-bottom:4px;transition:background .2s}
+.gi img{width:38px;height:50px;object-fit:cover;border-radius:6px}
+.gi b{display:block;font-size:14px}.gi small{color:var(--dim);font-size:11px}
+.gi:hover{background:#121c21}.gi.on{background:#13261a;border-color:#245a33}
+.gi .new{margin-left:auto;background:var(--gold);color:#000;font-size:10px;font-weight:900;padding:2px 6px;border-radius:5px}
+main{position:relative;overflow:auto}
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:34px 40px;overflow:hidden}
+.hero .bgi{position:absolute;inset:-40px;background-size:cover;background-position:center 30%;filter:blur(26px) saturate(1.3) brightness(.55);transform:scale(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,rgba(6,9,11,.2) 60%,rgba(6,9,11,.55))}
+.hero .row{position:relative;z-index:1;display:flex;gap:34px;align-items:flex-end;width:100%}
+.cover{width:min(250px,28vw);aspect-ratio:3/4;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);flex:none;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.cover img{width:100%;height:100%;object-fit:cover}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.info{flex:1;animation:slide .5s ease both .08s}@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+.info h1{margin:0;font:900 clamp(30px,4.4vw,54px)/1 "Arial Black",Impact,sans-serif;letter-spacing:.02em;text-shadow:0 4px 0 rgba(0,0,0,.5)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tags span{font-size:12px;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.info p{max-width:640px;color:#cfd8d3;margin:0 0 18px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.play{background:linear-gradient(180deg,#58f070,#22b33e);color:#04220c;border:0;border-radius:12px;padding:14px 44px;font:900 20px "Arial Black",Impact,sans-serif;letter-spacing:.08em;box-shadow:0 6px 0 #137a28,0 0 30px rgba(62,224,90,.35);transition:transform .15s,filter .15s;text-decoration:none;display:inline-block}
+.play:hover{transform:translateY(-2px);filter:brightness(1.08)}.play:active{transform:translateY(3px);box-shadow:0 2px 0 #137a28}
+.play.upd{background:linear-gradient(180deg,#ffe066,#f2a900);box-shadow:0 6px 0 #a06d00,0 0 30px rgba(255,204,51,.4);color:#2a1a00}
+.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:13px 18px;font-weight:700}
+.ghost:hover{background:rgba(255,255,255,.14)}
+.stat{font-size:12px;color:var(--dim);margin-left:6px}.stat b{color:var(--g2)}
+.below{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;padding:6px 40px 40px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 12px;font-size:12px;letter-spacing:.2em;color:var(--dim)}
+.note{border-left:3px solid var(--g);padding:4px 0 4px 12px;margin-bottom:14px}
+.note .h{display:flex;gap:10px;align-items:baseline}.note b{font-size:15px}.note small{color:var(--dim)}
+.note ul{margin:6px 0 0;padding-left:18px;color:#cfd8d3}.note li{margin:2px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}.kv span{color:var(--dim)}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:30px 40px}
+.newsc{background:var(--pan);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.newsc img{width:100%;height:150px;object-fit:cover;object-position:center 25%}
+.newsc div{padding:14px 16px}.newsc b{display:block;margin-bottom:4px}.newsc small{color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120px);background:#13261a;border:1px solid var(--g);padding:10px 20px;border-radius:30px;transition:transform .35s cubic-bezier(.2,1.4,.4,1);z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.upbar{display:none;align-items:center;gap:10px;background:linear-gradient(90deg,#3a2a00,#1a1400);border:1px solid #806000;color:#ffe08a;padding:10px 14px;border-radius:12px;margin-bottom:16px;font-size:14px}
+.upbar.on{display:flex}
+.lbar{display:none;align-items:center;gap:12px;justify-content:center;background:linear-gradient(90deg,#13261a,#0a1a10);border-bottom:1px solid #245a33;padding:8px;font-size:14px}.lbar.on{display:flex}.lbar button{background:var(--g);color:#04220c;border:0;border-radius:8px;padding:5px 12px;font-weight:800}
+.err{color:#ff8a8a;font-size:13px;margin-top:8px}
+.prog{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;width:220px;display:none}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .1s}
+@media (max-width:780px){.app{grid-template-columns:1fr}aside{display:none}.hero .row{flex-direction:column;align-items:flex-start}.below{grid-template-columns:1fr;padding:6px 18px 30px}.hero{padding:24px 18px}header nav{margin-left:6px}}
+</style>
+</head>
+<body>
+<div class="lbar" id="lbar"></div><div class="app">
+ <header><div class="logo"><div class="mk">T</div>TITAN <span>LAUNCHER</span></div>
+  <nav><button class="on" data-tab="lib">LIBRARY</button><button data-tab="news">NEWS</button></nav><div class="sp"></div><div class="ver" id="plat"></div></header>
+ <aside><h4>MY GAMES</h4><div id="list"></div></aside>
+ <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let M=null,INFO={platform:'windows',version:'?',installed:{}},cur='gtb',tab='lib',busy={},online=true;
+const PN={'windows':'🪟 Windows','mac-arm64':' Mac (Apple Silicon)','mac-x64':' Mac (Intel)'};
+const vcmp=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)-(b[i]||0)}return 0};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3000)}
+function state(g){const i=INFO.installed[g.id];return busy[g.id]?'busy':!i?'install':vcmp(i.version,g.version)<0?'update':'play'}
+function list(){document.getElementById('list').innerHTML=M.games.map(g=>{const s=state(g);return `<button class="gi ${g.id===cur&&tab==='lib'?'on':''}" data-g="${g.id}"><img src="${g.cover}" alt=""><div><b>${g.short}</b><small>${INFO.installed[g.id]?'v'+INFO.installed[g.id].version+' installed':'Not installed'}</small></div>${s==='update'?'<span class="new">UPDATE</span>':''}</button>`}).join('');
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{cur=b.dataset.g;tab='lib';tabs();render()})}
+function tabs(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab))}
+function render(){const m=document.getElementById('main');list();
+ if(tab==='news'){m.innerHTML=`<div class="news">${M.games.flatMap(g=>g.notes.map(n=>({g,n}))).sort((a,b)=>new Date(b.n.d)-new Date(a.n.d)).map(({g,n})=>`<div class="newsc"><img src="${g.cover}" alt=""><div><b>${g.short} — update ${n.v}</b><small>${n.d}</small><ul style="margin:8px 0 0;padding-left:18px;color:#cfd8d3">${n.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('')}</div>`;return}
+ const g=M.games.find(x=>x.id===cur)||M.games[0];const s=state(g);const had=INFO.installed[g.id];const avail=!!g.downloads[INFO.platform];
+ const btn=s==='install'?'INSTALL':s==='update'?'UPDATE':s==='busy'?'DOWNLOADING…':'PLAY';
+ m.innerHTML=`<section class="hero"><div class="bgi" style="background-image:url('${g.cover}')"></div><div class="row"><div class="cover"><img src="${g.cover}" alt="${g.name} cover"></div>
+  <div class="info"><h1>${g.name}</h1><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><p>${g.desc}</p>
+  <div class="upbar ${s==='update'?'on':''}">⬆ Update ready: v${had?had.version:''} → v${g.version}. Press UPDATE to download it.</div>
+  <div class="acts"><button class="play ${s==='update'?'upd':''}" id="go" ${s==='busy'||!avail?'disabled style="opacity:.6"':''}>${avail?btn:'NOT AVAILABLE'}</button><div class="prog" id="prog" style="${s==='busy'?'display:block':''}"><i style="width:${(busy[g.id]||0)*100}%"></i></div>
+  <span class="stat" id="st">${s==='play'?'<b>●</b> Installed · v'+had.version:s==='update'?'New version: v'+g.version:s==='busy'?'Downloading…':'Download for '+(PN[INFO.platform]||'your computer')}</span></div><div class="err" id="err"></div></div></div></section>
+  <section class="below"><div class="card"><h3>PATCH NOTES</h3>${g.notes.map(n=>`<div class="note"><div class="h"><b>v${n.v}</b><small>${n.d}</small></div><ul>${n.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="card"><h3>DETAILS</h3><div class="kv"><span>Latest version</span><b>${g.version}</b><span>Last update</span><b>${g.date}</b><span>Release</span><b>${g.release}</b><span>Installed</span><b>${had?'v'+had.version:'No'}</b><span>Your computer</span><b>${PN[INFO.platform]||INFO.platform}</b></div>
+  <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="uninst" ${had&&s!=='busy'?'':'disabled style="opacity:.4;cursor:default"'}>Uninstall</button></div></div></section>`;
+ document.getElementById('go').onclick=()=>go(g);const u=document.getElementById('uninst');if(had&&s!=='busy')u.onclick=async()=>{INFO.installed=await TL.uninstall(g.id);toast(g.short+' uninstalled');render()}}
+async function go(g){const s=state(g);if(s==='busy')return;
+ if(s==='play'){try{await TL.play(g.id);toast('Launching '+g.short+'…')}catch(e){document.getElementById('err').textContent=String(e.message||e).replace(/^Error invoking remote method '\w+': (Error: )?/,'')}return}
+ busy[g.id]=0.001;render();
+ try{INFO.installed=await TL.install(g);delete busy[g.id];toast(s==='update'?`${g.short} updated to v${g.version}!`:`${g.short} installed!`)}
+ catch(e){delete busy[g.id];render();document.getElementById('err').textContent='Could not download: '+String(e.message||e).replace(/^Error invoking remote method '\w+': (Error: )?/,'')+'. Check your internet and try again.';return}
+ render()}
+TL.onProgress(d=>{if(!busy[d.id])return;busy[d.id]=Math.max(.001,d.p);if(d.id!==cur||tab!=='lib')return;const p=document.querySelector('#prog i'),st=document.getElementById('st');if(p)p.style.width=(d.p*100)+'%';if(st)st.textContent=d.stage==='unpack'?'Installing…':'Downloading… '+Math.floor(d.p*100)+'%'+(d.got?' ('+(d.got/1048576).toFixed(0)+' MB)':'')});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;tabs();render()});
+(async()=>{INFO=await TL.info();const r=await TL.manifest();M=r.m;online=r.online;
+ document.getElementById('plat').textContent=(PN[INFO.platform]||'')+' · Launcher v'+INFO.version+(online?'':' · offline');
+ if(M.launcher&&vcmp(INFO.version,M.launcher.version)<0){const lb=document.getElementById('lbar');lb.classList.add('on');lb.innerHTML=`A new Titan Launcher (v${M.launcher.version}) is out! <button>Get it</button>`;lb.querySelector('button').onclick=()=>TL.open(M.launcher.page)}
+ render()})();
+</script>v);const i=inst();i[g.id]=g.version;ss.set('inst',i);toast(s==='update'?`${g.short} updated to v${g.version}!`:`${g.short} installed!`);render();return}
+  p.firstChild.style.width=k+'%';st.textContent=(s==='update'?'Updating… ':'Installing… ')+Math.floor(k)+'%'},90)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;tabs();render()});
+render();
+</script>
+</body>
+</html>

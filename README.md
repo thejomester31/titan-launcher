@@ -4,7 +4,7 @@ The official launcher for the **Green Titan** games. It downloads the right vers
 
 ## Download the launcher
 
-Get the newest launcher from the **[Releases page](https://github.com/thejomester31/titan-launcher/releases/latest)**:
+Get the newest launcher from the **[Releases page](https://github.com/thejomester31/titan-launcher/releases/tag/launcher-v2.0.0)**:
 
 | Your computer | Download |
 |---|---|

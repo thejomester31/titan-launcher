@@ -1,0 +1,9 @@
+{
+ "name": "the-green-titan",
+ "productName": "The Green Titan",
+ "version": "1.0.0",
+ "main": "main.js",
+ "author": "Green Titan",
+ "titanId": "gt1",
+ "titanZip": "The-Green-Titan"
+}

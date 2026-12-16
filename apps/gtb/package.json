@@ -1,0 +1,9 @@
+{
+ "name": "green-titan-battlegrounds",
+ "productName": "Green Titan Battlegrounds",
+ "version": "1.6.0",
+ "main": "main.js",
+ "author": "Green Titan",
+ "titanId": "gtb",
+ "titanZip": "Green-Titan-Battlegrounds"
+}

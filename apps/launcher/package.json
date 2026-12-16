@@ -1,0 +1,10 @@
+{
+ "name": "titan-launcher",
+ "productName": "Titan Launcher",
+ "version": "2.0.0",
+ "main": "main.js",
+ "author": "Green Titan",
+ "description": "Titan Launcher",
+ "titanId": "launcher",
+ "titanZip": "Titan-Launcher"
+}
