@@ -28,8 +28,8 @@ Get the newest launcher from the **[Releases page](https://github.com/thejomeste
 
 | Game | Version |
 |---|---|
-| Green Titan Battlegrounds | 1.6.0 |
-| The Green Titan | 1.0.0 |
+| Green Titan Battlegrounds | 1.6.1 |
+| The Green Titan | 1.0.1 |
 
 Install them from inside the launcher. When a game gets an update, the launcher shows **UPDATE**.
 

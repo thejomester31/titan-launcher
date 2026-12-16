@@ -9,7 +9,7 @@
    "name": "Green Titan Battlegrounds",
    "short": "Battlegrounds",
    "cover": "cover_gtb.jpg",
-   "version": "1.6.0",
+   "version": "1.6.1",
    "date": "Dec 16, 2026",
    "release": "January 1, 2027",
    "tags": [
@@ -21,19 +21,28 @@
    "desc": "The Titans collide! A 3D fighting game with 12 fighters, cinematic supers, Titan Finishers, a full Story Mode with Good, Neutral and Bad sides, a costume shop and secret characters to unlock. Plays offline.",
    "downloads": {
     "windows": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.0/Green-Titan-Battlegrounds-Windows.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.1/Green-Titan-Battlegrounds-Windows.zip",
      "run": "Green Titan Battlegrounds/Green Titan Battlegrounds.exe"
     },
     "mac-arm64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.0/Green-Titan-Battlegrounds-Mac-AppleSilicon.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.1/Green-Titan-Battlegrounds-Mac-AppleSilicon.zip",
      "run": "Green Titan Battlegrounds.app"
     },
     "mac-x64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.0/Green-Titan-Battlegrounds-Mac-Intel.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.1/Green-Titan-Battlegrounds-Mac-Intel.zip",
      "run": "Green Titan Battlegrounds.app"
     }
    },
    "notes": [
+    {
+     "v": "1.6.1",
+     "d": "Dec 16, 2026",
+     "items": [
+      "Now a real desktop app for Windows and Mac",
+      "Plays fully offline (game, 3D engine and fonts all built in)",
+      "Press F11 for fullscreen"
+     ]
+    },
     {
      "v": "1.6.0",
      "d": "Dec 16, 2026",
@@ -70,8 +79,8 @@
    "name": "The Green Titan",
    "short": "The Green Titan",
    "cover": "cover_gt1.jpg",
-   "version": "1.0.0",
-   "date": "Dec 10, 2026",
+   "version": "1.0.1",
+   "date": "Dec 16, 2026",
    "release": "Out now",
    "tags": [
     "3D Action",
@@ -79,22 +88,31 @@
     "Open World",
     "6 Missions"
    ],
-   "desc": "The original adventure. Play as Green Titan in six missions told through cutscenes, then explore a free-play open world, fly to the city and into space, and hunt for glowing shards. Needs an internet connection.",
+   "desc": "The original adventure. Play as Green Titan in six missions told through cutscenes, then explore a free-play open world, fly to the city and into space, and hunt for glowing shards. Plays offline.",
    "downloads": {
     "windows": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.0/The-Green-Titan-Windows.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.1/The-Green-Titan-Windows.zip",
      "run": "The Green Titan/The Green Titan.exe"
     },
     "mac-arm64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.0/The-Green-Titan-Mac-AppleSilicon.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.1/The-Green-Titan-Mac-AppleSilicon.zip",
      "run": "The Green Titan.app"
     },
     "mac-x64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.0/The-Green-Titan-Mac-Intel.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.1/The-Green-Titan-Mac-Intel.zip",
      "run": "The Green Titan.app"
     }
    },
    "notes": [
+    {
+     "v": "1.0.1",
+     "d": "Dec 16, 2026",
+     "items": [
+      "Now a real desktop app for Windows and Mac",
+      "Plays fully offline (game, 3D engine and fonts all built in)",
+      "Press F11 for fullscreen"
+     ]
+    },
     {
      "v": "1.0.0",
      "d": "Dec 10, 2026",
