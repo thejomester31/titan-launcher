@@ -70,7 +70,7 @@ main{position:relative;overflow:auto}
 <body>
 <div class="lbar" id="lbar"></div><div class="app">
  <header><div class="logo"><div class="mk">T</div>TITAN <span>LAUNCHER</span></div>
-  <nav><button class="on" data-tab="lib">LIBRARY</button><button data-tab="news">NEWS</button></nav><div class="sp"></div><div class="ver" id="plat"></div></header>
+  <nav><button class="on" data-tab="lib">LIBRARY</button></nav><div class="sp"></div><div class="ver" id="plat"></div></header>
  <aside><h4>MY GAMES</h4><div id="list"></div></aside>
  <main id="main"></main>
 </div>
@@ -81,20 +81,20 @@ const PN={'windows':'🪟 Windows','mac-arm64':' Mac (Apple Silicon)','mac-x64':
 const vcmp=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)-(b[i]||0)}return 0};
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3000)}
 function state(g){const i=INFO.installed[g.id];return busy[g.id]?'busy':!i?'install':vcmp(i.version,g.version)<0?'update':'play'}
-function list(){document.getElementById('list').innerHTML=M.games.map(g=>{const s=state(g);return `<button class="gi ${g.id===cur&&tab==='lib'?'on':''}" data-g="${g.id}"><img src="${g.cover}" alt=""><div><b>${g.short}</b><small>${INFO.installed[g.id]?'v'+INFO.installed[g.id].version+' installed':'Not installed'}</small></div>${s==='update'?'<span class="new">UPDATE</span>':''}</button>`}).join('');
+function list(){document.getElementById('list').innerHTML=M.games.map(g=>{const s=state(g);return `<button class="gi ${g.id===cur&&tab==='lib'?'on':''}" data-g="${g.id}"><img src="${g.cover}" alt=""><div><b>${g.short}</b><small>${INFO.installed[g.id]?'v'+INFO.installed[g.id].version+' installed':'Not installed'}</small></div>${g.comingSoon?'<span class="new" style="background:#2a3a30;color:#9fe8b0">SOON</span>':s==='update'?'<span class="new">UPDATE</span>':''}</button>`}).join('');
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{cur=b.dataset.g;tab='lib';tabs();render()})}
 function tabs(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab))}
 function render(){const m=document.getElementById('main');list();
  if(tab==='news'){m.innerHTML=`<div class="news">${M.games.flatMap(g=>g.notes.map(n=>({g,n}))).sort((a,b)=>new Date(b.n.d)-new Date(a.n.d)).map(({g,n})=>`<div class="newsc"><img src="${g.cover}" alt=""><div><b>${g.short} — update ${n.v}</b><small>${n.d}</small><ul style="margin:8px 0 0;padding-left:18px;color:#cfd8d3">${n.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('')}</div>`;return}
- const g=M.games.find(x=>x.id===cur)||M.games[0];const s=state(g);const had=INFO.installed[g.id];const avail=!!g.downloads[INFO.platform];
+ const g=M.games.find(x=>x.id===cur)||M.games[0];const s=state(g);const had=INFO.installed[g.id];const soon=!!g.comingSoon;const avail=!soon&&!!(g.downloads||{})[INFO.platform];const notes=g.showNotes&&g.notes&&g.notes.length;
  const btn=s==='install'?'INSTALL':s==='update'?'UPDATE':s==='busy'?'DOWNLOADING…':'PLAY';
  m.innerHTML=`<section class="hero"><div class="bgi" style="background-image:url('${g.cover}')"></div><div class="row"><div class="cover"><img src="${g.cover}" alt="${g.name} cover"></div>
   <div class="info"><h1>${g.name}</h1><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><p>${g.desc}</p>
-  <div class="upbar ${s==='update'?'on':''}">⬆ Update ready: v${had?had.version:''} → v${g.version}. Press UPDATE to download it.</div>
-  <div class="acts"><button class="play ${s==='update'?'upd':''}" id="go" ${s==='busy'||!avail?'disabled style="opacity:.6"':''}>${avail?btn:'NOT AVAILABLE'}</button><div class="prog" id="prog" style="${s==='busy'?'display:block':''}"><i style="width:${(busy[g.id]||0)*100}%"></i></div>
-  <span class="stat" id="st">${s==='play'?'<b>●</b> Installed · v'+had.version:s==='update'?'New version: v'+g.version:s==='busy'?'Downloading…':'Download for '+(PN[INFO.platform]||'your computer')}</span></div><div class="err" id="err"></div></div></div></section>
-  <section class="below"><div class="card"><h3>PATCH NOTES</h3>${g.notes.map(n=>`<div class="note"><div class="h"><b>v${n.v}</b><small>${n.d}</small></div><ul>${n.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>
-  <div class="card"><h3>DETAILS</h3><div class="kv"><span>Latest version</span><b>${g.version}</b><span>Last update</span><b>${g.date}</b><span>Release</span><b>${g.release}</b><span>Installed</span><b>${had?'v'+had.version:'No'}</b><span>Your computer</span><b>${PN[INFO.platform]||INFO.platform}</b></div>
+  <div class="upbar ${s==='update'&&!soon?'on':''}">⬆ Update ready: v${had?had.version:''} → v${g.version}. Press UPDATE to download it.</div>
+  <div class="acts"><button class="play ${s==='update'?'upd':''}" id="go" ${s==='busy'||!avail?'disabled style="opacity:.6"':''}>${soon?'COMING '+g.comingSoon.toUpperCase():avail?btn:'NOT AVAILABLE'}</button><div class="prog" id="prog" style="${s==='busy'?'display:block':''}"><i style="width:${(busy[g.id]||0)*100}%"></i></div>
+  <span class="stat" id="st">${soon?'Not out yet':s==='play'?'<b>●</b> Installed · v'+had.version:s==='update'?'New version: v'+g.version:s==='busy'?'Downloading…':'Download for '+(PN[INFO.platform]||'your computer')}</span></div><div class="err" id="err"></div></div></div></section>
+  <section class="below" style="${notes?'':'grid-template-columns:1fr'}">${notes?`<div class="card"><h3>PATCH NOTES</h3>${g.notes.map(n=>`<div class="note"><div class="h"><b>v${n.v}</b><small>${n.d}</small></div><ul>${n.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+  <div class="card"><h3>DETAILS</h3><div class="kv">${soon?'':`<span>Latest version</span><b>${g.version}</b><span>Last update</span><b>${g.date}</b>`}<span>Release</span><b>${g.release}</b><span>Installed</span><b>${had?'v'+had.version:'No'}</b><span>Your computer</span><b>${PN[INFO.platform]||INFO.platform}</b></div>
   <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="uninst" ${had&&s!=='busy'?'':'disabled style="opacity:.4;cursor:default"'}>Uninstall</button></div></div></section>`;
  document.getElementById('go').onclick=()=>go(g);const u=document.getElementById('uninst');if(had&&s!=='busy')u.onclick=async()=>{INFO.installed=await TL.uninstall(g.id);toast(g.short+' uninstalled');render()}}
 async function go(g){const s=state(g);if(s==='busy')return;

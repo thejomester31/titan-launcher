@@ -1,7 +1,7 @@
 {
  "launcher": {
-  "version": "2.0.0",
-  "page": "https://github.com/thejomester31/titan-launcher/releases/tag/launcher-v2.0.0"
+  "version": "2.1.0",
+  "page": "https://github.com/thejomester31/titan-launcher/releases/tag/launcher-v2.1.0"
  },
  "games": [
   {
@@ -19,21 +19,8 @@
     "Arcade"
    ],
    "desc": "The Titans collide! A 3D fighting game with 12 fighters, cinematic supers, Titan Finishers, a full Story Mode with Good, Neutral and Bad sides, a costume shop and secret characters to unlock. Plays offline.",
-   "downloads": {
-    "windows": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.1/Green-Titan-Battlegrounds-Windows.zip",
-     "run": "Green Titan Battlegrounds/Green Titan Battlegrounds.exe"
-    },
-    "mac-arm64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.1/Green-Titan-Battlegrounds-Mac-AppleSilicon.zip",
-     "run": "Green Titan Battlegrounds.app"
-    },
-    "mac-x64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.1/Green-Titan-Battlegrounds-Mac-Intel.zip",
-     "run": "Green Titan Battlegrounds.app"
-    }
-   },
-   "notes": [
+   "showNotes": false,
+   "notesHidden": [
     {
      "v": "1.6.1",
      "d": "Dec 16, 2026",
@@ -72,7 +59,24 @@
       "Cooler pause menu"
      ]
     }
-   ]
+   ],
+   "notes": [],
+   "comingSoon": "January 1, 2027",
+   "downloadsHidden": {
+    "windows": {
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.1/Green-Titan-Battlegrounds-Windows.zip",
+     "run": "Green Titan Battlegrounds/Green Titan Battlegrounds.exe"
+    },
+    "mac-arm64": {
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.1/Green-Titan-Battlegrounds-Mac-AppleSilicon.zip",
+     "run": "Green Titan Battlegrounds.app"
+    },
+    "mac-x64": {
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.1/Green-Titan-Battlegrounds-Mac-Intel.zip",
+     "run": "Green Titan Battlegrounds.app"
+    }
+   },
+   "downloads": {}
   },
   {
    "id": "gt1",
@@ -103,7 +107,8 @@
      "run": "The Green Titan.app"
     }
    },
-   "notes": [
+   "showNotes": false,
+   "notesHidden": [
     {
      "v": "1.0.1",
      "d": "Dec 16, 2026",
@@ -122,7 +127,8 @@
       "Free-play open world with 4 heroes"
      ]
     }
-   ]
+   ],
+   "notes": []
   }
  ]
 }
