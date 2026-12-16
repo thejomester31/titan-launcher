@@ -106,7 +106,7 @@ async function go(g){const s=state(g);if(s==='busy')return;
 TL.onProgress(d=>{if(!busy[d.id])return;busy[d.id]=Math.max(.001,d.p);if(d.id!==cur||tab!=='lib')return;const p=document.querySelector('#prog i'),st=document.getElementById('st');if(p)p.style.width=(d.p*100)+'%';if(st)st.textContent=d.stage==='unpack'?'Installing…':'Downloading… '+Math.floor(d.p*100)+'%'+(d.got?' ('+(d.got/1048576).toFixed(0)+' MB)':'')});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;tabs();render()});
 (async()=>{INFO=await TL.info();const r=await TL.manifest();M=r.m;online=r.online;
- document.getElementById('plat').textContent=(PN[INFO.platform]||'')+' · Launcher v'+INFO.version+(online?'':' · offline');
+ document.getElementById('plat').textContent=(PN[INFO.platform]||'')+' · Launcher v'+INFO.version;
  if(M.launcher&&vcmp(INFO.version,M.launcher.version)<0){const lb=document.getElementById('lbar');lb.classList.add('on');lb.innerHTML=`A new Titan Launcher (v${M.launcher.version}) is out! <button>Get it</button>`;lb.querySelector('button').onclick=()=>TL.open(M.launcher.page)}
  render()})();
 </script>v);const i=inst();i[g.id]=g.version;ss.set('inst',i);toast(s==='update'?`${g.short} updated to v${g.version}!`:`${g.short} installed!`);render();return}

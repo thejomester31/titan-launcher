@@ -1,7 +1,7 @@
 {
  "launcher": {
-  "version": "2.1.0",
-  "page": "https://github.com/thejomester31/titan-launcher/releases/tag/launcher-v2.1.0"
+  "version": "2.1.1",
+  "page": "https://github.com/thejomester31/titan-launcher/releases/tag/launcher-v2.1.1"
  },
  "games": [
   {
@@ -18,7 +18,7 @@
     "Story Mode",
     "Arcade"
    ],
-   "desc": "The Titans collide! A 3D fighting game with 12 fighters, cinematic supers, Titan Finishers, a full Story Mode with Good, Neutral and Bad sides, a costume shop and secret characters to unlock. Plays offline.",
+   "desc": "The Titans collide! A 3D fighting game with 12 fighters, cinematic supers, Titan Finishers, a full Story Mode with Good, Neutral and Bad sides, a costume shop and secret characters to unlock.",
    "showNotes": false,
    "notesHidden": [
     {
@@ -34,7 +34,6 @@
      "d": "Dec 16, 2026",
      "items": [
       "Now a real desktop app for Windows and Mac",
-      "Plays fully offline (game, 3D engine and fonts all built in)",
       "Press F11 for fullscreen"
      ]
     },
@@ -100,7 +99,7 @@
     "Open World",
     "6 Missions"
    ],
-   "desc": "The original adventure. Play as Green Titan in six missions told through cutscenes, then explore a free-play open world, fly to the city and into space, and hunt for glowing shards. Plays offline.",
+   "desc": "The original adventure. Play as Green Titan in six missions told through cutscenes, then explore a free-play open world, fly to the city and into space, and hunt for glowing shards.",
    "downloads": {
     "windows": {
      "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.1/The-Green-Titan-Windows.zip",
@@ -122,7 +121,6 @@
      "d": "Dec 16, 2026",
      "items": [
       "Now a real desktop app for Windows and Mac",
-      "Plays fully offline (game, 3D engine and fonts all built in)",
       "Press F11 for fullscreen"
      ]
     },
