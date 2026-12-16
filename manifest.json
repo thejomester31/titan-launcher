@@ -1,7 +1,7 @@
 {
  "launcher": {
   "version": "2.1.1",
-  "page": "https://github.com/thejomester31/titan-launcher/releases/tag/launcher-v2.1.1"
+  "page": "https://github.com/thejomester31/titan-launcher/releases"
  },
  "games": [
   {
@@ -18,7 +18,7 @@
     "Story Mode",
     "Arcade"
    ],
-   "desc": "The Titans collide! A 3D fighting game with 12 fighters, cinematic supers, Titan Finishers, a full Story Mode with Good, Neutral and Bad sides, a costume shop and secret characters to unlock.",
+   "desc": "A 2D fighting game with fighters, cinematic supers, Titan Finishers, a full Story Mode with Good, Neutral and Bad sides, a costume shop and secret characters to unlock. DLC packs to purchase!",
    "showNotes": false,
    "notesHidden": [
     {
@@ -99,7 +99,7 @@
     "Open World",
     "6 Missions"
    ],
-   "desc": "The original adventure. Play as Green Titan in six missions told through cutscenes, then explore a free-play open world, fly to the city and into space, and hunt for glowing shards.",
+   "desc": "The original adventure. Play as Green Titan in missions told through cutscenes. Fight Dark Titan and Sky Knight, then explore a free-play open world, fly up to the city and into space, and hunt for glowing shards.",
    "downloads": {
     "windows": {
      "url": "https://github.com/thejomester31/titan-launcher/releases/download/gt1-v1.0.1/The-Green-Titan-Windows.zip",
