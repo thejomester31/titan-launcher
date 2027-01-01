@@ -9,7 +9,7 @@
    "name": "Green Titan Battlegrounds",
    "short": "Battlegrounds",
    "cover": "cover_gtb.jpg",
-   "version": "1.7.0",
+   "version": "1.7.1",
    "date": "Jan 1, 2027",
    "release": "Out now",
    "tags": [
@@ -21,6 +21,14 @@
    "desc": "A 2D fighting game with fighters, cinematic supers, Titan Finishers, a full Story Mode with Good, Neutral and Bad sides, a costume shop and secret characters to unlock. DLC packs to purchase!",
    "showNotes": false,
    "notesHidden": [
+    {
+     "v": "1.7.1",
+     "d": "Jan 1, 2027",
+     "items": [
+      "Two controllers in Player vs Player",
+      "New Controllers screen: choose which controller is Player 1 and Player 2 (also in Settings)"
+     ]
+    },
     {
      "v": "1.7.0",
      "d": "Jan 1, 2027",
@@ -81,15 +89,15 @@
    "notes": [],
    "downloads": {
     "windows": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.7.0/Green-Titan-Battlegrounds-Windows.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.7.1/Green-Titan-Battlegrounds-Windows.zip",
      "run": "Green Titan Battlegrounds/Green Titan Battlegrounds.exe"
     },
     "mac-arm64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.7.0/Green-Titan-Battlegrounds-Mac-AppleSilicon.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.7.1/Green-Titan-Battlegrounds-Mac-AppleSilicon.zip",
      "run": "Green Titan Battlegrounds.app"
     },
     "mac-x64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.7.0/Green-Titan-Battlegrounds-Mac-Intel.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.7.1/Green-Titan-Battlegrounds-Mac-Intel.zip",
      "run": "Green Titan Battlegrounds.app"
     }
    }
