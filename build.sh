@@ -20,8 +20,13 @@ for dir in apps/gtb apps/gt1 apps/launcher; do
     if [ "$plat" = win32 ]; then
       mv "$out" "build/$name"; (cd build && zip -qry -9 "$zip" "$name")
     else
-      codesign --force --deep --sign - "$out/$name.app"
-      ditto -c -k --sequesterRsrc --keepParent "$out/$name.app" "$zip"
+      if command -v codesign >/dev/null; then
+        codesign --force --deep --sign - "$out/$name.app"
+        ditto -c -k --sequesterRsrc --keepParent "$out/$name.app" "$zip"
+      else
+        rcodesign sign "$out/$name.app"
+        (cd "$out" && zip -qry -9 "$zip" "$name.app")
+      fi
     fi
     files+=("$zip")
   done
