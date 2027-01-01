@@ -9,9 +9,9 @@
    "name": "Green Titan Battlegrounds",
    "short": "Battlegrounds",
    "cover": "cover_gtb.jpg",
-   "version": "1.6.2",
-   "date": "Dec 16, 2026",
-   "release": "January 1, 2027",
+   "version": "1.7.0",
+   "date": "Jan 1, 2027",
+   "release": "Out now",
    "tags": [
     "3D Fighting",
     "1-2 Players",
@@ -21,6 +21,17 @@
    "desc": "A 2D fighting game with fighters, cinematic supers, Titan Finishers, a full Story Mode with Good, Neutral and Bad sides, a costume shop and secret characters to unlock. DLC packs to purchase!",
    "showNotes": false,
    "notesHidden": [
+    {
+     "v": "1.7.0",
+     "d": "Jan 1, 2027",
+     "items": [
+      "New DLC fighters: Fredrick and Cops (1,000 coins each)",
+      "Open World is now in Extras (experimental)",
+      "Camera is a little wider so both fighters always stay on screen",
+      "Finishers are no longer announced",
+      "The final battle always uses the built-in song"
+     ]
+    },
     {
      "v": "1.6.2",
      "d": "Dec 16, 2026",
@@ -68,22 +79,20 @@
     }
    ],
    "notes": [],
-   "comingSoon": "January 1, 2027",
-   "downloadsHidden": {
+   "downloads": {
     "windows": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.2/Green-Titan-Battlegrounds-Windows.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.7.0/Green-Titan-Battlegrounds-Windows.zip",
      "run": "Green Titan Battlegrounds/Green Titan Battlegrounds.exe"
     },
     "mac-arm64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.2/Green-Titan-Battlegrounds-Mac-AppleSilicon.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.7.0/Green-Titan-Battlegrounds-Mac-AppleSilicon.zip",
      "run": "Green Titan Battlegrounds.app"
     },
     "mac-x64": {
-     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.6.2/Green-Titan-Battlegrounds-Mac-Intel.zip",
+     "url": "https://github.com/thejomester31/titan-launcher/releases/download/gtb-v1.7.0/Green-Titan-Battlegrounds-Mac-Intel.zip",
      "run": "Green Titan Battlegrounds.app"
     }
-   },
-   "downloads": {}
+   }
   },
   {
    "id": "gt1",

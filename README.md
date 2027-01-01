@@ -28,7 +28,7 @@ Get the newest launcher from the **[Releases page](https://github.com/thejomeste
 
 | Game | Version |
 |---|---|
-| Green Titan Battlegrounds | Coming January 1, 2027 |
+| Green Titan Battlegrounds | 1.7.0 |
 | The Green Titan | 1.0.1 |
 
 Install them from inside the launcher. When a game gets an update, the launcher shows **UPDATE**.
